@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Eye Problem Prediction</h2>
+
+        <input type="number" id="age" placeholder="Enter Age">
+
+        <input type="number" id="hours" placeholder="Hours on Computer">
+
+        <input type="number" id="addiction" placeholder="1 = Yes, 0 = No">
+
+        <button onclick="predict()">Predict</button>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+<script>
+
+async function predict() {
+    const age = document.getElementById("age").value;
+    const hours = document.getElementById("hours").value;
+    const addiction = document.getElementById("addiction").value;
+
+    const response = await fetch("http://127.0.0.1:8000/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            age: parseInt(age),
+            hours: parseInt(hours),
+            addiction_status: parseInt(addiction)
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerHTML =
+        data.prediction;
+}
+
+</script>
+
+</body>
+</html>
